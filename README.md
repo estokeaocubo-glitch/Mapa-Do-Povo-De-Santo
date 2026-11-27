@@ -125,6 +125,7 @@ A moderação é feita em `/admin`: você cola o `ADMIN_TOKEN` e aprova, rejeita
 ## Riscos conhecidos e aceitos
 
 - `npm audit` aponta o pacote `braces` (alta) dentro do observador de arquivos do Tailwind 4. Não existe versão corrigida; ele só roda no build, processando os padrões de arquivo do próprio projeto, e não vai para o site publicado.
-- Os limites dos distritos dependem de rodar `npm run distritos` com acesso ao IBGE; sem isso, o mapa simplesmente não os desenha.
+- Limites dos distritos: a API de malhas do IBGE deixou de fornecer os distritos de um município (nov/2026), então `npm run distritos` não funciona mais; o mapa segue sem os contornos até trocarmos a fonte (ex.: shapefile do IBGE/geoftp ou OpenStreetMap). Para rodar scripts Node atrás do proxy desta nuvem, use `NODE_USE_ENV_PROXY=1`.
+- Casas importadas da lista pública (nov/2026): localizadas pelo OpenStreetMap no nível da rua (o pino pode não estar no número exato) e sem consentimento registrado; a moderação pode corrigir o ponto colando "lat, lng" no painel.
 - Logo e favicon: figura enviada pela coordenação do projeto (`public/img/logo.png` em laranja e `logo-branco.png` para fundos coloridos). Ornamentos e ícones dos segmentos ainda são provisórios; o antigo padrão "kente" (de Gana) foi trocado por um filete neutro.
 - A senha de desbloqueio, quando usada, é única para toda a rede; os códigos de visitante por casa são a alternativa recomendada. Prefira uma frase-senha (letras são aceitas) e troque-a periodicamente com `npm run hash-senha`; trocar a senha encerra todas as sessões abertas.

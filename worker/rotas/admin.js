@@ -21,6 +21,10 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const CAMPOS_EDITAVEIS = [
   'nome_casa', 'categoria', 'vertente', 'nacao_linha', 'orixa_guia_regente', 'lideranca_titulo', 'lideranca_nome_religioso',
   'ano_fundacao', 'distrito', 'bairro', 'endereco_completo', 'historia_resumo', 'whatsapp_contato', 'instagram_url', 'contato_restrito',
+  // Localização real (ex.: colada do Google Maps). Mudar o ponto sorteia de novo a
+  // coordenada pública das casas "Aproximado" — o gatilho do banco só permite isso
+  // junto com a mudança da localização real.
+  'lat', 'lng',
 ];
 
 function moderadores(env) {

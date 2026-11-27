@@ -277,3 +277,18 @@ test('agenda .ics: giras recorrentes, sem endereço de casa restrita', async () 
   assert.ok(r.texto.includes('Rua Pública\\, 10'));
   assert.ok(!r.texto.includes('Rua Escondida'));
 });
+
+test('moderação corrige a localização; a coordenada pública é sorteada de novo', async () => {
+  const ip = novoIp();
+  await chamar('POST', '/api/cadastro', { ip, corpo: cadastroValido() });
+  const auth = { Authorization: `Bearer ${TOKEN}` };
+  const { json } = await chamar('GET', '/api/admin', { ip, headers: auth });
+  const { id } = json.registros[0];
+  const antes = await env.DB.prepare('SELECT lat_publica FROM terreiros WHERE id = ?1').bind(id).first();
+  assert.equal((await chamar('PATCH', '/api/admin', { ip, headers: auth, corpo: { id, campos: { lat: -22.4705, lng: -43.1502 } } })).status, 200);
+  const depois = await env.DB.prepare('SELECT lat_real, lng_real, lat_publica FROM terreiros WHERE id = ?1').bind(id).first();
+  assert.equal(depois.lat_real, -22.4705);
+  assert.notEqual(depois.lat_publica, antes.lat_publica);
+  // Fora de Petrópolis é recusado.
+  assert.equal((await chamar('PATCH', '/api/admin', { ip, headers: auth, corpo: { id, campos: { lat: -10, lng: -40 } } })).status, 422);
+});

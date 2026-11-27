@@ -95,6 +95,8 @@ function formEdicao(r) {
       ${texto('ano_fundacao', 'Ano de fundação', r.ano_fundacao, 'inputmode="numeric"')}
       ${texto('whatsapp_contato', 'WhatsApp', r.whatsapp_contato, 'maxlength="20"')}
       ${texto('instagram_url', 'Instagram', r.instagram_url, 'maxlength="200"')}
+      <label class="block sm:col-span-2"><span class="label">Localização real (privada) — cole "lat, lng" do Google Maps</span>
+        <input class="field font-mono" name="localizacao" value="${esc(`${r.lat_real}, ${r.lng_real}`)}" pattern="\\s*-?\\d+(\\.\\d+)?\\s*,\\s*-?\\d+(\\.\\d+)?\\s*" /></label>
       <label class="block sm:col-span-2"><span class="label">Memória da casa</span><textarea class="field" name="historia_resumo" rows="3" maxlength="2000">${esc(r.historia_resumo ?? '')}</textarea></label>
       <p class="erro hidden text-xs text-red-300 sm:col-span-2" role="alert"></p>
       <div class="flex gap-2 sm:col-span-2">
@@ -220,7 +222,9 @@ $('registros').addEventListener('submit', async (e) => {
   if (!formulario) return;
   e.preventDefault();
   const id = formulario.closest('[data-id]').dataset.id;
-  const campos = Object.fromEntries(new FormData(formulario));
+  const { localizacao, ...campos } = Object.fromEntries(new FormData(formulario));
+  const [lat, lng] = String(localizacao || '').split(',').map((v) => Number(v.trim()));
+  if (Number.isFinite(lat) && Number.isFinite(lng)) Object.assign(campos, { lat, lng });
   try {
     await chamar('PATCH', '/api/admin', { id, campos });
     toast('Correção salva.', 'ok');
