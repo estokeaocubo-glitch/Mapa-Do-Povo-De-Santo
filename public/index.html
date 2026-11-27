@@ -11,6 +11,7 @@
   <script src="/js/tema-inicial.js"></script>
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preload" as="image" href="/img/logo.png" />
 
   <!-- Compartilhamento (WhatsApp, redes sociais) -->
   <meta property="og:type" content="website" />
@@ -35,7 +36,21 @@
   <script src="/vendor/lucide/lucide.min.js" defer></script>
   <script src="/app.js" type="module"></script>
 </head>
-<body class="overflow-hidden">
+<body class="overflow-hidden pre-entrada">
+  <!-- Abertura: aparece antes de qualquer script e sai quando o mapa está pronto.
+       Se o JavaScript falhar, ela some sozinha (animação de segurança no CSS). -->
+  <div id="abertura" class="abertura" aria-hidden="true">
+    <div class="abertura-conteudo">
+      <div class="abertura-selo">
+        <span class="abertura-halo"></span>
+        <img src="/img/logo.png" alt="" width="168" height="168" class="abertura-logo" />
+      </div>
+      <p class="abertura-sobretitulo">Petrópolis · RJ</p>
+      <p class="abertura-titulo">Mapa do Povo de Santo</p>
+      <div class="abertura-linha"><span></span></div>
+      <p class="abertura-frase">Memória, axé e resistência</p>
+    </div>
+  </div>
   <a href="#lista-casas" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[1000] btn-gold">Pular para a lista de casas</a>
 
   <!-- ===================== HEADER ===================== -->

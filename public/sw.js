@@ -5,7 +5,7 @@
 //  • Blocos do mapa já vistos: guardados (até 400) para rever sem internet.
 //  • Nada privado é guardado: só respostas públicas (GET). Desbloqueio,
 //    moderação e "minha casa" são POST/autenticados e nunca passam pelo cache.
-const VERSAO = 'mps-v4';
+const VERSAO = 'mps-v5';
 const SITE = `${VERSAO}-site`;
 const DADOS = `${VERSAO}-dados`;
 const MAPA = `${VERSAO}-mapa`;

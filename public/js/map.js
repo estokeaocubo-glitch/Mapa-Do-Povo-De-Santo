@@ -43,7 +43,7 @@ export function criarMapa(elementoId, { aoSelecionar, aoMover }) {
     iconCreateFunction: (c) => {
       const n = c.getChildCount();
       const tam = n < 10 ? 38 : 46;
-      return L.divIcon({ html: `<span>${n}</span>`, className: 'marker-cluster-custom', iconSize: [tam, tam] });
+      return L.divIcon({ html: `<span>${n}</span>`, className: `marker-cluster-custom${entrada ? ' cai' : ''}`, iconSize: [tam, tam] });
     },
   });
   camadaAreas = L.layerGroup();
@@ -65,11 +65,16 @@ export const urlBlocos = () =>
 // caminho — /casa/<slug> continua sem vazar. O resto do site segue no-referrer.
 export const OPCOES_BLOCOS = { subdomains: 'abcd', maxZoom: 19, referrerPolicy: 'origin' };
 
+// Animação de entrada: só na primeira exibição das casas, em cascata.
+let entrada = null;   // { inicio, ordem: Map(id → posição) } enquanto a entrada acontece
+const atrasoEntrada = (id) => (entrada?.ordem.has(id) ? 450 + Math.min(entrada.ordem.get(id), 20) * 60 : null);
+
 function iconePino(casa, { ativo = false, aproximado = false } = {}) {
   const seg = SEGMENTOS[segmentoDe(casa)];
+  const atraso = ativo ? null : atrasoEntrada(casa.id);
   return L.divIcon({
     className: '',
-    html: `<div class="pino${ativo ? ' ativo' : ''}${aproximado ? ' aproximado' : ''}" style="--cor:${seg.cor};${seg.anel ? `--anel:${seg.anel}` : ''}">
+    html: `<div class="pino${ativo ? ' ativo' : ''}${aproximado ? ' aproximado' : ''}${atraso !== null ? ' cai' : ''}" style="--cor:${seg.cor};${seg.anel ? `--anel:${seg.anel};` : ''}${atraso !== null ? `--d:${atraso}ms` : ''}">
              <span class="pino-gota"></span><span class="pino-letra" aria-hidden="true">${esc(seg.letra)}</span></div>`,
     iconSize: [34, 44],
     iconAnchor: [17, 35],
@@ -105,7 +110,13 @@ function tornarAcessivel(circulo, casa) {
   });
 }
 
-export function renderizarCasas(casas) {
+export function renderizarCasas(casas, { animar = false } = {}) {
+  if (animar) {
+    // Ordem de cima para baixo no mapa: os pinos "caem" como uma onda.
+    const ordem = [...casas].sort((a, b) => b.localizacao.lat - a.localizacao.lat).map((c, i) => [c.id, i]);
+    entrada = { ordem: new Map(ordem) };
+    setTimeout(() => { entrada = null; }, 4000);
+  }
   cluster.clearLayers();
   camadaAreas.clearLayers();
   camadas.clear();

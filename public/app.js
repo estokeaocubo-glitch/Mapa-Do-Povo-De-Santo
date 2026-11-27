@@ -205,7 +205,11 @@ function renderizarLista(casas) {
         ${estado.filtros.area ? 'Nenhuma casa nesta área do mapa. Afaste o zoom ou desligue "Só nesta área".' : 'Nenhuma casa encontrada com esses filtros.'}
       </li>`;
   } else {
-    lista.innerHTML = casas.map((c) => `<li>${htmlCard(c)}</li>`).join('');
+    // Na primeira exibição os cards entram em cascata (só os primeiros 12 animam).
+    const animar = estado.animarEntrada;
+    lista.innerHTML = casas.map((c, i) => (animar && i < 12
+      ? `<li class="card-entra" style="--i:${i}">${htmlCard(c)}</li>`
+      : `<li>${htmlCard(c)}</li>`)).join('');
   }
   // Carrossel do celular: mesmas casas, cards compactos.
   $('carrossel').innerHTML = casas.slice(0, 30).map((c) => `<div role="listitem">${htmlCard(c, { compacto: true })}</div>`).join('');
@@ -235,9 +239,9 @@ function atualizarLista() {
   atualizarContagem(casasFiltradas, lista);
 }
 
-function atualizar({ enquadrar: deveEnquadrar = false } = {}) {
+function atualizar({ enquadrar: deveEnquadrar = false, animar = false } = {}) {
   casasFiltradas = aplicarFiltros();
-  renderizarCasas(casasFiltradas);
+  renderizarCasas(casasFiltradas, { animar });
   if (estado.selecionadaId) marcarAtivo(estado.selecionadaId);
   if (deveEnquadrar && casasFiltradas.length) enquadrar(casasFiltradas);
   atualizarLista();
@@ -448,6 +452,34 @@ function iniciarGlossario() {
   $('glossario-busca').addEventListener('input', (e) => renderizarGlossario(e.target.value));
 }
 
+// ============================== Abertura ==============================
+// A abertura completa (~1,5 s) só na primeira visita da sessão; depois, rápida.
+// Ela espera os dados do mapa, para a página "chegar pronta".
+const INICIO_ABERTURA = performance.now();
+const ABERTURA_COMPLETA = (() => {
+  try {
+    const vista = sessionStorage.getItem('mps_abertura') === '1';
+    sessionStorage.setItem('mps_abertura', '1');
+    return !vista;
+  } catch { return true; }
+})();
+
+let revelada = false;
+async function revelarPagina() {
+  if (revelada) return;
+  revelada = true;
+  const minimo = ABERTURA_COMPLETA ? 1500 : 450;
+  const falta = minimo - (performance.now() - INICIO_ABERTURA);
+  if (falta > 0) await new Promise((r) => setTimeout(r, falta));
+  const abertura = $('abertura');
+  document.body.classList.replace('pre-entrada', 'entrada');
+  abertura?.classList.add('saindo');
+  setTimeout(() => abertura?.remove(), 700);
+  // Depois da entrada, as classes saem para não interferir no painel arrastável.
+  setTimeout(() => { document.body.classList.remove('entrada'); estado.animarEntrada = false; }, 2600);
+  if (estado.boasVindasPendente) setTimeout(() => abrirModal('modal-boas-vindas'), 1100);
+}
+
 // ============================== Boas-vindas ==============================
 const CHAVE_BOAS_VINDAS = 'mps_boas_vindas';
 function iniciarBoasVindas() {
@@ -456,7 +488,8 @@ function iniciarBoasVindas() {
   try { visto = localStorage.getItem(CHAVE_BOAS_VINDAS) === '1'; } catch { /* sem storage: não insiste */ }
   // Quem chega por um link de casa vai direto à casa.
   if (!visto && !location.pathname.startsWith('/casa/')) {
-    abrirModal('modal-boas-vindas');
+    // Abre depois que a página terminou de entrar (ver revelarPagina).
+    estado.boasVindasPendente = true;
     try { localStorage.setItem(CHAVE_BOAS_VINDAS, '1'); } catch { /* sem storage */ }
   }
 }
@@ -518,10 +551,15 @@ async function iniciar() {
     if (card) selecionar(card.dataset.id);
   });
 
-  if (!(await carregarCasas())) return;
+  // Rede lenta: depois de 6 s a página entra assim mesmo, com o esqueleto da lista.
+  const seguranca = setTimeout(revelarPagina, 6000);
+  if (!(await carregarCasas())) { clearTimeout(seguranca); revelarPagina(); return; }
+  clearTimeout(seguranca);
   montarFiltros();
-  atualizar();
+  estado.animarEntrada = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  atualizar({ animar: estado.animarEntrada });
   enquadrar(estado.casas);
+  revelarPagina();
 
   const irParaEndereco = () => {
     const slug = slugDoEndereco();
