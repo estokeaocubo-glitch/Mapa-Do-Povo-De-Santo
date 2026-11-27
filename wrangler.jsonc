@@ -12,14 +12,13 @@
   // seguem para o Worker.
   "assets": { "directory": "./public", "binding": "ASSETS" },
 
-  // Banco de dados Cloudflare D1. Após `npx wrangler d1 create mapa-povo-de-santo`,
-  // cole aqui o database_id exibido pelo comando.
+  // Banco de dados Cloudflare D1 (produção). Em `wrangler dev` o mesmo binding
+  // usa uma cópia local em .wrangler/, sem tocar nos dados reais.
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "mapa-povo-de-santo",
-      // PREENCHER: ID real gerado por `wrangler d1 create` (o valor abaixo só serve para rodar localmente).
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "d1052d11-f228-4c8c-9fae-3df64ee4c173",
       "migrations_dir": "migrations"
     }
   ],

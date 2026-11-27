@@ -22,7 +22,7 @@ function telaEntrada(erro = '') {
       <input id="codigo-edicao" class="field font-mono uppercase tracking-widest" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX" required />
       <p class="erro text-xs text-red-300 ${erro ? '' : 'hidden'}" role="alert">${esc(erro)}</p>
       <button type="submit" class="btn-primary w-full"><i data-lucide="key-round" class="h-4 w-4"></i>Entrar</button>
-      <p class="text-xs text-stone-400">Perdeu o código? Peça um novo à moderação pelo contato da <a class="text-ouro underline" href="/privacidade.html">página de privacidade</a>. Ele será enviado para o WhatsApp cadastrado da casa.</p>
+      <p class="text-xs text-stone-400">Perdeu o código? Peça um novo à moderação pelo contato da <a class="text-ouro underline" href="/privacidade">página de privacidade</a>. Ele será enviado para o WhatsApp cadastrado da casa.</p>
     </form>`;
   icones();
   $('form-entrar-casa').addEventListener('submit', async (e) => {

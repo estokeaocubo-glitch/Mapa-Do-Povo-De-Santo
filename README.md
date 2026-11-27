@@ -9,11 +9,18 @@ Mapa interativo, memória histórica e censo comunitário das casas de Umbanda, 
 - **Ficha da casa** com endereço próprio (`/casa/<slug>`, com prévia para WhatsApp e redes), compartilhar, adicionar as giras à agenda do celular (`.ics`), termos ligados a um **glossário** e orientações de visita.
 - **Contato protegido**: a casa pode esconder WhatsApp e endereço e entregar **códigos de visitante** (com prazo e revogação); a senha da rede é opcional.
 - **Cadastro em 6 passos**, com rascunho salvo no aparelho e revisão. Ao final, a casa recebe um **código de edição** para editar os dados, mudar a privacidade, criar códigos de visitante ou excluir o cadastro ("Editar minha casa").
-- **Moderação** em `/admin.html`: um token por moderador, correção de dados, aviso de aprovação e novo código de edição pelo WhatsApp da casa, histórico com autoria.
-- **Censo** em `/censo.html` (imprimir/PDF) e **dados abertos** em `/api/dados-abertos` (JSON e CSV, CC BY 4.0).
+- **Moderação** em `/admin`: um token por moderador, correção de dados, aviso de aprovação e novo código de edição pelo WhatsApp da casa, histórico com autoria.
+- **Censo** em `/censo` (imprimir/PDF) e **dados abertos** em `/api/dados-abertos` (JSON e CSV, CC BY 4.0).
 - **Funciona com sinal fraco** (PWA): o site, a última lista de casas e os blocos do mapa já vistos ficam guardados no aparelho.
 
 **Hospedagem: Cloudflare.** O site e a API rodam num Worker com arquivos estáticos, e o banco é o **Cloudflare D1** (SQLite gerenciado). O plano gratuito atende o projeto.
+
+## Produção
+
+- Site: **https://mapa-povo-de-santo.xavierbrian67.workers.dev** (Cloudflare Workers, conta xavierbrian67)
+- Banco: D1 `mapa-povo-de-santo` (`database_id` em `wrangler.jsonc`), migrações 0001 e 0002 aplicadas
+- Segredos configurados: `ADMIN_TOKEN`, `IP_SALT`. Opcionais: `ADMIN_TOKENS` (um token por moderador) e `ACESSO_RESTRITO_HASH` (senha da rede)
+- Publicar uma nova versão: `npm run deploy` (roda os testes, compila e envia)
 
 ## Rodar localmente
 
@@ -96,7 +103,7 @@ public/                    site: index.html, app.js, js/, _headers (CSP etc.)
 | `GET /casa/<slug>` | o site já aberto na casa, com título e prévia próprios |
 | `GET/PATCH/POST/DELETE /api/admin` | moderação, com `Authorization: Bearer <token>` |
 
-A moderação é feita em `/admin.html`: você cola o `ADMIN_TOKEN` e aprova, rejeita ou exclui cada cadastro. Recomenda-se proteger essa página também com Cloudflare Access.
+A moderação é feita em `/admin`: você cola o `ADMIN_TOKEN` e aprova, rejeita ou exclui cada cadastro. Recomenda-se proteger essa página também com Cloudflare Access.
 
 ## Travas de privacidade
 

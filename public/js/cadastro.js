@@ -176,7 +176,7 @@ function htmlFormulario() {
       <div data-campo="consentimento_lgpd" class="rounded-2xl border border-white/10 bg-black/30 p-4">
         <label class="flex items-start gap-3 text-xs leading-relaxed text-stone-300">
           <input type="checkbox" name="consentimento_lgpd" class="mt-0.5 h-4 w-4 shrink-0 accent-[#C85A32]" />
-          <span>Declaro que represento esta casa (ou tenho autorização da liderança) e <strong>consinto</strong> com o tratamento destes dados — incluindo a informação sobre convicção religiosa, dado sensível pela LGPD (art. 11) — para fins de mapeamento, censo e defesa contra a intolerância religiosa. Posso pedir correção ou exclusão a qualquer momento, como explica a <a href="/privacidade.html" target="_blank" class="font-semibold text-ouro underline">política de privacidade</a>.</span>
+          <span>Declaro que represento esta casa (ou tenho autorização da liderança) e <strong>consinto</strong> com o tratamento destes dados — incluindo a informação sobre convicção religiosa, dado sensível pela LGPD (art. 11) — para fins de mapeamento, censo e defesa contra a intolerância religiosa. Posso pedir correção ou exclusão a qualquer momento, como explica a <a href="/privacidade" target="_blank" class="font-semibold text-ouro underline">política de privacidade</a>.</span>
         </label>
         <p class="erro mt-2 hidden text-xs text-red-300" role="alert"></p>
       </div>
