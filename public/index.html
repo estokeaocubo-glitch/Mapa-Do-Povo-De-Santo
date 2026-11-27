@@ -6,7 +6,8 @@
   <title>Mapa do Povo de Santo · Petrópolis</title>
   <meta name="description" content="Mapa interativo, memória e censo comunitário das casas de Umbanda, Candomblé e tradições de matriz africana de Petrópolis/RJ." />
   <meta name="theme-color" content="#12100E" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
   <script src="/js/tema-inicial.js"></script>
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
@@ -41,8 +42,8 @@
   <header class="fixed inset-x-0 top-0 z-[600] p-3 md:p-4">
     <div class="glass flex items-center gap-2 rounded-2xl px-2.5 py-2.5 min-[360px]:gap-3 min-[360px]:px-3 md:px-5">
       <a href="/" class="flex min-w-0 items-center gap-3">
-        <span class="hidden h-10 w-10 shrink-0 place-items-center rounded-xl min-[360px]:grid bg-linear-to-br from-terracota to-ouro text-tinta" aria-hidden="true">
-          <i data-lucide="sun-medium" class="h-5 w-5"></i>
+        <span class="hidden h-10 w-10 shrink-0 place-items-center rounded-xl bg-terracota-600 min-[360px]:grid" aria-hidden="true">
+          <img src="/img/logo-branco.png" alt="" width="32" height="32" class="h-8 w-8" />
         </span>
         <span class="min-w-0">
           <h1 class="block truncate font-display text-[13px] font-bold leading-tight tracking-wide min-[360px]:text-[15px] sm:text-base md:text-lg">
@@ -52,6 +53,7 @@
         </span>
       </a>
       <nav class="ml-auto flex shrink-0 items-center gap-1.5 min-[360px]:gap-2" aria-label="Ações principais">
+        <button type="button" class="btn-ghost hidden px-3 sm:inline-flex" id="botao-tema-topo"></button>
         <button type="button" class="btn-ghost px-2.5 min-[360px]:px-3" data-abrir="modal-censo" title="Censo comunitário" aria-label="Censo comunitário">
           <i data-lucide="chart-no-axes-column" class="h-4 w-4"></i><span class="hidden lg:inline">Censo</span>
         </button>

@@ -494,7 +494,7 @@ function slugDoEndereco() {
 
 // ============================== Inicialização ==============================
 async function iniciar() {
-  iniciarBotaoTema($('botao-tema'));
+  iniciarBotaoTema($('botao-tema'), $('botao-tema-topo'));
   icones();
   criarMapa('mapa', {
     aoSelecionar: (id) => selecionar(id),

@@ -117,5 +117,5 @@ A moderação é feita em `/admin.html`: você cola o `ADMIN_TOKEN` e aprova, re
 
 - `npm audit` aponta o pacote `braces` (alta) dentro do observador de arquivos do Tailwind 4. Não existe versão corrigida; ele só roda no build, processando os padrões de arquivo do próprio projeto, e não vai para o site publicado.
 - Os limites dos distritos dependem de rodar `npm run distritos` com acesso ao IBGE; sem isso, o mapa simplesmente não os desenha.
-- A identidade visual (logo, ícones, ornamentos) é provisória e deve ser definida com as casas. O antigo padrão "kente" (de Gana) foi trocado por um filete neutro.
+- Logo e favicon: figura enviada pela coordenação do projeto (`public/img/logo.png` em laranja e `logo-branco.png` para fundos coloridos). Ornamentos e ícones dos segmentos ainda são provisórios; o antigo padrão "kente" (de Gana) foi trocado por um filete neutro.
 - A senha de desbloqueio, quando usada, é única para toda a rede; os códigos de visitante por casa são a alternativa recomendada. Prefira uma frase-senha (letras são aceitas) e troque-a periodicamente com `npm run hash-senha`; trocar a senha encerra todas as sessões abertas.

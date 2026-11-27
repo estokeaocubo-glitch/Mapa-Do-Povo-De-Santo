@@ -34,7 +34,7 @@
   --font-display: "Cinzel", Georgia, serif;
 }
 
-/* ===================== Tema claro =====================
+/* ===================== Tema claro (modo branco) =====================
    Segue o sistema (prefers-color-scheme) ou a escolha da pessoa (data-tema).
    O layout usa as mesmas classes: aqui só a paleta é trocada. "white" e
    "black" invertem porque, no tema escuro, são usados como véus de contraste
@@ -43,15 +43,15 @@
   :root[data-tema="claro"] {
     --color-white: #1c1917;
     --color-black: #ffffff;
-    --color-stone-900: #fbf9f5;
-    --color-stone-800: #f1ede6;
+    --color-stone-900: #ffffff;
+    --color-stone-800: #f3f1ed;
     --color-stone-500: #6b6560;
     --color-stone-400: #57534e;
     --color-stone-300: #3f3a36;
     --color-stone-200: #292524;
     --color-algodao: #1c1917;
-    --color-breu: #f4f1ea;
-    --color-carvao: #ebe6dd;
+    --color-breu: #f7f6f3;
+    --color-carvao: #eeebe6;
     --color-ouro: #7d5e06;          /* ouro escurecido: 6,2:1 sobre o fundo claro */
     --color-ouro-300: #664c04;
     --color-sobre-ouro: #ffffff;
@@ -59,7 +59,7 @@
     --color-red-300: #b42318;
     --color-red-400: #b42318;
     --color-selo: #166534;
-    --color-mapa-fundo: #ece8e1;
+    --color-mapa-fundo: #f2f1ee;
     color-scheme: light;
   }
 }
@@ -68,15 +68,15 @@
     :root:not([data-tema="escuro"]) {
       --color-white: #1c1917;
       --color-black: #ffffff;
-      --color-stone-900: #fbf9f5;
-      --color-stone-800: #f1ede6;
+      --color-stone-900: #ffffff;
+      --color-stone-800: #f3f1ed;
       --color-stone-500: #6b6560;
       --color-stone-400: #57534e;
       --color-stone-300: #3f3a36;
       --color-stone-200: #292524;
       --color-algodao: #1c1917;
-      --color-breu: #f4f1ea;
-      --color-carvao: #ebe6dd;
+      --color-breu: #f7f6f3;
+      --color-carvao: #eeebe6;
       --color-ouro: #7d5e06;
       --color-ouro-300: #664c04;
       --color-sobre-ouro: #ffffff;
@@ -84,7 +84,7 @@
       --color-red-300: #b42318;
       --color-red-400: #b42318;
       --color-selo: #166534;
-      --color-mapa-fundo: #ece8e1;
+      --color-mapa-fundo: #f2f1ee;
       color-scheme: light;
     }
   }
